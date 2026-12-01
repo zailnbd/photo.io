@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>photo.dev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Atma:wght@500;700&family=Bangers&family=Barlow+Condensed:wght@600;700&family=Bebas+Neue&family=Bricolage+Grotesque:wght@500;700;800&family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Cormorant+Garamond:wght@700&family=Creepster&family=DM+Sans:wght@400;600;700&family=Dancing+Script:wght@700&family=Fira+Code:wght@500;700&family=Fredoka:wght@600;700&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Lato:wght@400;700;900&family=Lobster&family=Manrope:wght@500;700;800&family=Merriweather:wght@700;900&family=Mina:wght@400;700&family=Monoton&family=Montserrat:wght@500;700;900&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Nunito:wght@500;700;900&family=Open+Sans:wght@400;600;800&family=Oswald:wght@500;700&family=Outfit:wght@500;700;900&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Poppins:wght@500;700;900&family=Press+Start+2P&family=Raleway:wght@500;700;900&family=Righteous&family=Roboto:wght@400;700;900&family=Rubik:wght@500;700;900&family=Shadows+Into+Light&family=Shojumaru&family=Silkscreen:wght@400;700&family=Sora:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=Teko:wght@600;700&family=Tiro+Bangla&family=Ubuntu:wght@500;700&family=Work+Sans:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #09090b;
+            color: #f4f4f5;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        .checkerboard {
+            background-color: #141416;
+            background-image:
+                linear-gradient(45deg, #1f1f23 25%, transparent 25%),
+                linear-gradient(-45deg, #1f1f23 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #1f1f23 75%),
+                linear-gradient(-45deg, transparent 75%, #1f1f23 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+        }
+        .top-menu-item {
+            position: relative;
+        }
+        .top-menu-btn {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #e4e4e7;
+            padding: 7px 12px;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+        .top-menu-btn:hover {
+            background-color: #18181b;
+            color: #ffffff;
+        }
+        .top-menu-item.open .top-menu-btn {
+            background-color: #050506;
+            color: #ffffff;
+            position: relative;
+            z-index: 70;
+        }
+        .top-menu-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 240px;
+            background-color: #050506;
+            border: 1px solid #27272a;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            padding: 5px 0;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.92);
+            z-index: 60;
+        }
+        .top-menu-item.open .top-menu-dropdown {
+            display: block;
+        }
+        .menu-entry {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #e4e4e7;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+        .menu-entry:hover:not(:disabled) {
+            background-color: #18181b;
+            color: #ffffff;
+        }
+        .menu-entry:disabled {
+            color: #52525b;
+            cursor: default;
+        }
+        .menu-shortcut {
+            font-size: 11px;
+            color: #a1a1aa;
+            margin-left: 16px;
+        }
+        .menu-divider {
+            height: 1px;
+            background-color: #27272a;
+            margin: 4px 10px;
+        }
+        .tool-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            color: #d4d4d8;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+        .tool-btn:hover {
+            background-color: #27272a;
+            color: #ffffff;
+        }
+        .tool-btn.active {
+            background-color: #2c2c30;
+            border-color: #52525b;
+            color: #ffffff;
+        }
+        .tool-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #27272a;
+            height: 4px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e4e4e7;
+            cursor: pointer;
+            border: 1px solid #09090b;
+        }
+        .swatch-ring {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+        }
+        .swatch-ring:hover {
+            transform: scale(1.06);
+            border-color: #ffffff;
+        }
+        .swap-pill-btn {
+            transition: transform 0.16s ease, background-color 0.12s ease;
+        }
+        .swap-pill-btn:hover {
+            transform: rotate(180deg);
+            background-color: #3f3f46;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col bg-[#09090b] text-zinc-100 overflow-hidden">
+
+    <header class="bg-[#18181b] border-b border-zinc-800 px-2 flex items-center justify-between select-none z-50 shrink-0">
+        <div class="flex items-center">
+            <nav class="flex items-center">
+                <div class="top-menu-item" id="menu-file">
+                    <button type="button" onclick="toggleMenu('menu-file')" class="top-menu-btn">File</button>
+                    <div class="top-menu-dropdown">
+                        <button type="button" onclick="newDocument(); closeAllMenus();" class="menu-entry">
+                            <span>New image..</span>
+                            <span class="menu-shortcut">Ctrl + E</span>
+                        </button>
+                        <button type="button" onclick="triggerImageUpload(); closeAllMenus();" class="menu-entry">
+                            <span>Open image..</span>
+                            <span class="menu-shortcut">Ctrl + O</span>
+                        </button>
+                        <button type="button" onclick="addMonochromeShape(); closeAllMenus();" class="menu-entry">
+                            <span>Browse elements..</span>
+                            <span class="menu-shortcut">Ctrl + B</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="exportCanvasPNG(); closeAllMenus();" class="menu-entry">
+                            <span>Save..</span>
+                            <span class="menu-shortcut">Ctrl + S</span>
+                        </button>
+                        <button type="button" onclick="exportCanvasPNG(); closeAllMenus();" class="menu-entry">
+                            <span>Export PNG</span>
+                            <span class="menu-shortcut">Shift + S</span>
+                        </button>
+                        <button type="button" onclick="window.print(); closeAllMenus();" class="menu-entry">
+                            <span>Print..</span>
+                            <span class="menu-shortcut">Ctrl + P</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="resetCanvas(); closeAllMenus();" class="menu-entry">
+                            <span>Close</span>
+                            <span class="menu-shortcut">Ctrl + Q</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="top-menu-item" id="menu-edit">
+                    <button type="button" onclick="toggleMenu('menu-edit')" class="top-menu-btn">Edit</button>
+                    <div class="top-menu-dropdown">
+                        <button type="button" onclick="undoAction(); closeAllMenus();" class="menu-entry">
+                            <span>Undo</span>
+                            <span class="menu-shortcut">Ctrl + Z</span>
+                        </button>
+                        <button type="button" onclick="redoAction(); closeAllMenus();" class="menu-entry">
+                            <span>Redo</span>
+                            <span class="menu-shortcut">Ctrl + Y</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="deleteSelectedLayer(); closeAllMenus();" class="menu-entry">
+                            <span>Cut</span>
+                            <span class="menu-shortcut">Ctrl + X</span>
+                        </button>
+                        <button type="button" onclick="duplicateSelectedLayer(); closeAllMenus();" class="menu-entry">
+                            <span>Duplicate</span>
+                            <span class="menu-shortcut">Ctrl + J</span>
+                        </button>
+                        <button type="button" onclick="deleteSelectedLayer(); closeAllMenus();" class="menu-entry">
+                            <span>Clear</span>
+                            <span class="menu-shortcut">DEL</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="addNewTextLayer(); closeAllMenus();" class="menu-entry">
+                            <span>Add Text Layer</span>
+                            <span class="menu-shortcut">T</span>
+                        </button>
+                        <button type="button" onclick="fillCanvasBlack(); closeAllMenus();" class="menu-entry">
+                            <span>Fill Black</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="top-menu-item" id="menu-image">
+                    <button type="button" onclick="toggleMenu('menu-image')" class="top-menu-btn">Image</button>
+                    <div class="top-menu-dropdown">
+                        <button type="button" onclick="openCustomSizeModal(); closeAllMenus();" class="menu-entry">
+                            <span>Image size..</span>
+                        </button>
+                        <button type="button" onclick="openCustomSizeModal(); closeAllMenus();" class="menu-entry">
+                            <span>Canvas size..</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="setCanvasDimensions(1280, 720); closeAllMenus();" class="menu-entry">
+                            <span>HD (1280 × 720)</span>
+                        </button>
+                        <button type="button" onclick="setCanvasDimensions(1920, 1080); closeAllMenus();" class="menu-entry">
+                            <span>Full HD (1920 × 1080)</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="flipSelectedHorizontal(); closeAllMenus();" class="menu-entry">
+                            <span>Flip Horizontal</span>
+                        </button>
+                        <button type="button" onclick="clearDrawingOverlay(); closeAllMenus();" class="menu-entry">
+                            <span>Clear Brush Strokes</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="top-menu-item" id="menu-layer">
+                    <button type="button" onclick="toggleMenu('menu-layer')" class="top-menu-btn">Layer</button>
+                    <div class="top-menu-dropdown">
+                        <button type="button" onclick="addNewTextLayer(); closeAllMenus();" class="menu-entry">
+                            <span>New Text Layer</span>
+                        </button>
+                        <button type="button" onclick="triggerImageUpload(); closeAllMenus();" class="menu-entry">
+                            <span>New Image Layer..</span>
+                        </button>
+                        <button type="button" onclick="duplicateSelectedLayer(); closeAllMenus();" class="menu-entry">
+                            <span>Duplicate Layer</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="bringSelectedForward(); closeAllMenus();" class="menu-entry">
+                            <span>Bring Forward</span>
+                        </button>
+                        <button type="button" onclick="sendSelectedBackward(); closeAllMenus();" class="menu-entry">
+                            <span>Send Backward</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="deleteSelectedLayer(); closeAllMenus();" class="menu-entry">
+                            <span>Delete Layer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="setTool('marquee');" class="top-menu-btn">Select</button>
+
+                <div class="top-menu-item" id="menu-adjustment">
+                    <button type="button" onclick="toggleMenu('menu-adjustment')" class="top-menu-btn">Adjustment</button>
+                    <div class="top-menu-dropdown">
+                        <button type="button" onclick="applyMonochromeFilter(); closeAllMenus();" class="menu-entry">
+                            <span>Pure Monochrome</span>
+                        </button>
+                        <button type="button" onclick="applyHighContrastFilter(); closeAllMenus();" class="menu-entry">
+                            <span>High Contrast</span>
+                        </button>
+                        <button type="button" onclick="applyInvertFilter(); closeAllMenus();" class="menu-entry">
+                            <span>Invert</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" onclick="resetFilters(); closeAllMenus();" class="menu-entry">
+                            <span>Reset Adjustments</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="top-menu-item" id="menu-filter">
+                    <button type="button" onclick="toggleMenu('menu-filter')" class="top-menu-btn">Filter</button>
+                    <div class="top-menu-dropdown">
+                        <button type="button" onclick="applySoftBlurFilter(); closeAllMenus();" class="menu-entry">
+                            <span>Gaussian Blur</span>
+                        </button>
+                        <button type="button" onclick="applySharpContrastFilter(); closeAllMenus();" class="menu-entry">
+                            <span>Sharpen / Detail</span>
+                        </button>
+                        <button type="button" onclick="resetFilters(); closeAllMenus();" class="menu-entry">
+                            <span>Clear Filters</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="zoomBy(10);" class="top-menu-btn">View</button>
+                <button type="button" onclick="showToast('Drag layers • Double-click text to edit • Use Crop/Brush/Eyedropper/Hand tools');" class="top-menu-btn">Help</button>
+            </nav>
+        </div>
+
+        <div class="flex items-center space-x-2 pr-2 py-1">
+            <button type="button" onclick="addNewTextLayer()" class="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-medium rounded border border-zinc-700 transition cursor-pointer">
+                + Text
+            </button>
+            <button type="button" onclick="triggerImageUpload()" class="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-medium rounded border border-zinc-700 transition cursor-pointer">
+                Upload Image
+            </button>
+            <button type="button" onclick="exportCanvasPNG()" class="px-2.5 py-1 bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold rounded transition cursor-pointer">
+                Export PNG
+            </button>
+            <input id="imageFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+        </div>
+    </header>
+
+    <div class="bg-[#141416] border-b border-zinc-800/90 px-2.5 py-1.5 flex items-center justify-between text-xs shrink-0 select-none z-30">
+        <div class="flex items-center space-x-2">
+            <button type="button" onclick="resetCanvas()" title="Home / Reset" class="p-1.5 rounded hover:bg-zinc-800 text-zinc-300 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                </svg>
+            </button>
+            <button type="button" onclick="setTool('move')" title="Move Tool" class="p-1.5 rounded bg-zinc-800 text-white cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M5 3l14 9-6 2 3 6-3 1-3-6-5 4V3z" />
+                </svg>
+            </button>
+
+            <button type="button" id="lockToggleBtn" onclick="toggleLayerLock()" class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-zinc-800/80 hover:bg-zinc-700 text-zinc-200 border border-zinc-700/80 transition cursor-pointer">
+                <svg id="lockIconSvg" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                </svg>
+                <span id="lockBtnText">Unlock</span>
+            </button>
+
+            <button type="button" onclick="duplicateSelectedLayer()" class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-zinc-800/80 hover:bg-zinc-700 text-zinc-200 border border-zinc-700/80 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15V5a2 2 0 012-2h10" />
+                </svg>
+                <span>Duplicate</span>
+            </button>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-3 text-xs text-zinc-400">
+            <span>Tool: <strong id="activeToolLabel" class="text-zinc-200 uppercase">Move</strong></span>
+            <select id="fontFamilySelect" onchange="changeSelectedLayerFont(this.value)" title="Select Text Font" class="bg-[#09090b] text-zinc-100 border border-zinc-700 rounded px-2 py-0.5 text-xs outline-none focus:border-zinc-400 cursor-pointer max-w-[170px]">
+                <option value="'Inter', sans-serif">Inter</option>
+                <option value="'Roboto', sans-serif">Roboto</option>
+                <option value="'Poppins', sans-serif">Poppins</option>
+                <option value="'Montserrat', sans-serif">Montserrat</option>
+                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                <option value="'Playfair Display', serif">Playfair Display</option>
+                <option value="'Space Mono', monospace">Space Mono</option>
+                <option value="'Hind Siliguri', sans-serif">Hind Siliguri</option>
+                <option value="'Noto Sans Bengali', sans-serif">Noto Sans Bengali</option>
+            </select>
+            <button type="button" id="quickEditTextBtn" onclick="editSelectedTextLayer()" class="hidden px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 cursor-pointer">
+                Edit Text
+            </button>
+            <label class="flex items-center space-x-1.5">
+                <span>Size:</span>
+                <input id="brushSizeSlider" type="range" min="2" max="80" value="18" oninput="handleSizeSliderChange(Number(this.value))" class="w-20" />
+            </label>
+        </div>
+    </div>
+
+    <div class="flex-1 flex min-h-0 overflow-hidden">
+        <aside class="w-[104px] bg-[#18181b] border-r border-zinc-800 flex flex-col items-center justify-between py-3 shrink-0 select-none z-20">
+            <div class="grid grid-cols-2 gap-1.5 px-1.5">
+                <button type="button" data-tool="move" onclick="setTool('move')" title="Move Tool (V)" class="tool-btn active">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l14 9-6 2 3 6-3 1-3-6-5 4V3z"/></svg>
+                </button>
+                <button type="button" data-tool="marquee" onclick="setTool('marquee')" title="Marquee Selection (M)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-dasharray="2.5 2" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>
+                </button>
+                <button type="button" data-tool="lasso" onclick="setTool('lasso')" title="Lasso Tool (L)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 4c-5 0-8 3-8 6.5 0 3 2.5 5 5.5 5.5l-1 4 4-2c4 0 7.5-3 7.5-7.5C20 7 16.5 4 12 4z"/></svg>
+                </button>
+                <button type="button" data-tool="wand" onclick="setTool('wand')" title="Magic Wand (W)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20L15 9M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5 14 4z"/></svg>
+                </button>
+                <button type="button" data-tool="crop" onclick="setTool('crop')" title="Crop Tool (C)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2"/></svg>
+                </button>
+                <button type="button" data-tool="cut" onclick="deleteSelectedLayer()" title="Cut / Remove Layer" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>
+                </button>
+                <button type="button" data-tool="smudge" onclick="setTool('blur')" title="Smudge / Flow" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7c3-2 6 2 9 0s6-2 9 0M3 12c3-2 6 2 9 0s6-2 9 0M3 17c3-2 6 2 9 0s6-2 9 0"/></svg>
+                </button>
+                <button type="button" data-tool="heal" onclick="setTool('brush')" title="Spot Brush" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><circle cx="10.5" cy="10.5" r="0.8" fill="currentColor"/><circle cx="13.5" cy="13.5" r="0.8" fill="currentColor"/></svg>
+                </button>
+                <button type="button" data-tool="stamp" onclick="duplicateSelectedLayer()" title="Clone / Duplicate Layer" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 19h12M8 19v-2a4 4 0 014-4h0a4 4 0 014 4v2M12 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+                </button>
+                <button type="button" data-tool="blur" onclick="setTool('blur')" title="Blur Brush" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3c-4.5 5.2-7 8.5-7 11.5a7 7 0 0014 0c0-3-2.5-6.3-7-11.5z"/></svg>
+                </button>
+                <button type="button" data-tool="sponge" onclick="applySharpContrastFilter()" title="Detail / Contrast" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/></svg>
+                </button>
+                <button type="button" data-tool="dodge" onclick="applyHighContrastFilter()" title="Contrast Tone" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button type="button" data-tool="pen" onclick="setTool('brush')" title="Pen Tool" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                </button>
+                <button type="button" data-tool="brush" onclick="setTool('brush')" title="Brush Tool (B)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 3l3 3-9 9H9v-3l9-9zM4 20c2 0 4-1 4-3s-1.5-3-3-3-3 1.5-3 3 0 3 2 3z"/></svg>
+                </button>
+                <button type="button" data-tool="eraser" onclick="setTool('eraser')" title="Eraser Tool (E)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 21h10M18.5 3.5l2 2L11 15l-4-4 9.5-7.5z"/></svg>
+                </button>
+                <button type="button" data-tool="mixer" onclick="setTool('brush')" title="Mixer Brush" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 4l-9 9M9 13l-4 4 3 3 4-4"/><path d="M14 5c2-1 4 0 5 2"/></svg>
+                </button>
+                <button type="button" data-tool="fill" onclick="fillCanvasBlack()" title="Fill Black" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 11l-8-8-6 6 8 8 6-6zM5 17c-1 1.5-1 3 0 4 1 1 2.5 1 4 0"/></svg>
+                </button>
+                <button type="button" data-tool="shape" onclick="addMonochromeShape()" title="Add Monochrome Block" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 20L20 4"/></svg>
+                </button>
+                <button type="button" data-tool="frame" onclick="addMonochromeShape()" title="Frame Element" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20"/></svg>
+                </button>
+                <button type="button" data-tool="path" onclick="addMonochromeShape()" title="Shape Layer" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="9" width="10" height="11" rx="1.5"/><circle cx="15" cy="9" r="5"/></svg>
+                </button>
+                <button type="button" data-tool="text" onclick="addNewTextLayer()" title="Add Text Layer (T)" class="tool-btn">
+                    <span class="font-serif font-bold text-xl leading-none">T</span>
+                </button>
+                <button type="button" data-tool="eyedropper" onclick="setTool('eyedropper')" title="Eyedropper (I)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 3l3 3-2 2-3-3 2-2zM15 6L6 15v3h3l9-9-3-3z"/></svg>
+                </button>
+                <button type="button" data-tool="zoom" onclick="zoomBy(10)" title="Zoom In (+)" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                </button>
+                <button type="button" data-tool="hand" onclick="setTool('hand')" title="Pan Canvas" class="tool-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 00-4 0v5M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8l-2-2a1.8 1.8 0 00-2.5 2.5L7 20a6 6 0 005.5 1H15a5 5 0 005-5v-5a2 2 0 00-4 0"/></svg>
+                </button>
+            </div>
+
+            <div class="relative w-20 h-20 mt-2 flex items-center justify-center">
+                <button type="button" id="fgSwatchBtn" onclick="openColorPickerPopover()" title="Foreground Color (Click for Color Picker)" class="swatch-ring w-11 h-11 rounded-full bg-[#ffffff] border-2 border-zinc-300 absolute top-1.5 left-1.5 z-10 cursor-pointer"></button>
+                <button type="button" id="bgSwatchBtn" onclick="swapSwatches()" title="Background Color (Click to Swap)" class="swatch-ring w-11 h-11 rounded-full bg-[#09090b] border-2 border-zinc-500 absolute bottom-1.5 right-1.5 cursor-pointer"></button>
+                <button type="button" onclick="swapSwatches()" title="Swap Foreground & Background" class="swap-pill-btn w-5 h-5 rounded-full bg-[#27272a] border border-zinc-500 text-zinc-100 flex items-center justify-center text-[10px] absolute top-1 right-1 z-20 cursor-pointer">⇄</button>
+            </div>
+
+            <div id="colorPickerPopover" class="hidden fixed left-[112px] bottom-10 w-56 bg-[#18181b] border border-zinc-700 rounded-lg p-3 shadow-2xl z-50">
+                <div class="flex items-center justify-between text-xs font-semibold text-zinc-200 mb-2">
+                    <span>Color Style</span>
+                    <button type="button" onclick="closeColorPickerPopover()" class="text-zinc-400 hover:text-white cursor-pointer">×</button>
+                </div>
+                <div class="flex items-center space-x-2 mb-2.5">
+                    <input id="nativeColorInput" type="color" value="#ffffff" oninput="applyPickedColor(this.value)" class="w-9 h-8 rounded cursor-pointer bg-transparent border-0 p-0" />
+                    <input id="hexColorInput" type="text" value="#FFFFFF" maxlength="7" onchange="applyPickedColor(this.value)" class="flex-1 bg-[#09090b] border border-zinc-700 rounded px-2 py-1 text-xs font-mono text-zinc-100 uppercase outline-none focus:border-zinc-400" />
+                </div>
+                <div class="grid grid-cols-6 gap-1.5 mb-2.5">
+                    <button type="button" onclick="applyPickedColor('#ffffff')" class="h-5 rounded bg-white border border-zinc-600 cursor-pointer" title="White"></button>
+                    <button type="button" onclick="applyPickedColor('#09090b')" class="h-5 rounded bg-[#09090b] border border-zinc-600 cursor-pointer" title="Obsidian"></button>
+                    <button type="button" onclick="applyPickedColor('#ef4444')" class="h-5 rounded bg-red-500 border border-zinc-600 cursor-pointer" title="Crimson"></button>
+                    <button type="button" onclick="applyPickedColor('#f59e0b')" class="h-5 rounded bg-amber-500 border border-zinc-600 cursor-pointer" title="Amber"></button>
+                    <button type="button" onclick="applyPickedColor('#10b981')" class="h-5 rounded bg-emerald-500 border border-zinc-600 cursor-pointer" title="Emerald"></button>
+                    <button type="button" onclick="applyPickedColor('#3b82f6')" class="h-5 rounded bg-blue-500 border border-zinc-600 cursor-pointer" title="Cobalt"></button>
+                </div>
+                <button type="button" onclick="applyColorToSelectedLayer()" class="w-full py-1.5 rounded bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition cursor-pointer">
+                    Apply to Selected Layer
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col min-w-0 bg-[#101012] relative overflow-hidden">
+            <div class="h-8 bg-[#18181b] border-b border-zinc-800 flex items-center px-2 shrink-0 select-none">
+                <div class="h-full px-3 bg-[#09090b] border-t border-x border-zinc-700/80 rounded-t flex items-center space-x-2 text-xs text-zinc-100">
+                    <span id="docTabTitle">photo.dev</span>
+                    <button type="button" onclick="resetCanvas()" title="Reset Document" class="text-zinc-500 hover:text-zinc-200 ml-1 cursor-pointer">×</button>
+                </div>
+            </div>
+
+            <div id="workspaceArea" onmousemove="updateCoordinates(event)" class="flex-1 overflow-auto flex items-center justify-center p-6 sm:p-10 relative">
+                <div id="canvasScaleWrapper" style="transform: scale(0.75); transform-origin: center center; transition: transform 0.12s ease;">
+                    <div id="studioCanvas" class="relative checkerboard shadow-2xl border border-zinc-700/80 overflow-hidden" style="width: 1280px; height: 720px;">
+                        <div id="layersContainer" class="absolute inset-0"></div>
+                        <canvas id="paintOverlayCanvas" width="1280" height="720" class="absolute inset-0 pointer-events-none z-30"></canvas>
+                        <div id="selectionBox" class="hidden absolute border border-dashed border-white bg-white/10 pointer-events-none z-40">
+                            <span id="selectionBadge" class="absolute -top-5 left-0 bg-zinc-950/90 text-white text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 font-mono"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-6 bg-[#18181b] border-t border-zinc-800 px-3 flex items-center justify-between text-[11px] text-zinc-400 shrink-0 select-none">
+                <span id="statusSizeText">1280 × 720 px</span>
+                <span id="statusCoordsText">X: 0, Y: 0</span>
+                <span id="statusZoomText">75%</span>
+            </div>
+        </main>
+
+        <aside class="w-64 lg:w-72 bg-[#18181b] border-l border-zinc-800 flex flex-col shrink-0 select-none z-20">
+            <div class="border-b border-zinc-800 p-2.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-zinc-200 mb-2">
+                    <span>Navigate</span>
+                    <span class="text-[11px] text-zinc-400">Preview</span>
+                </div>
+
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <div id="navMinimap" class="w-28 h-16 checkerboard border border-zinc-700 rounded overflow-hidden relative shrink-0">
+                        <div id="navViewportRect" class="border border-zinc-200/80 bg-white/5 w-full h-full"></div>
+                    </div>
+                    <div class="text-[11px] text-zinc-300 space-y-0.5 leading-snug">
+                        <div>X: <span id="navX" class="text-zinc-100 font-mono">0</span></div>
+                        <div>Y: <span id="navY" class="text-zinc-100 font-mono">0</span></div>
+                        <div>W: <span id="navW" class="text-zinc-100 font-mono">1280</span></div>
+                        <div>H: <span id="navH" class="text-zinc-100 font-mono">720</span></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button type="button" onclick="zoomBy(-10)" class="text-zinc-300 hover:text-white text-sm px-1 cursor-pointer">−</button>
+                    <input id="zoomSlider" type="range" min="25" max="150" value="75" oninput="setZoom(Number(this.value))" class="flex-1" />
+                    <button type="button" onclick="zoomBy(10)" class="text-zinc-300 hover:text-white text-sm px-1 cursor-pointer">+</button>
+                    <span id="zoomPercentBox" class="w-11 text-center bg-[#09090b] border border-zinc-700 rounded py-0.5 text-[11px] font-mono text-zinc-200">75%</span>
+                </div>
+            </div>
+
+            <div class="flex-1 flex flex-col min-h-0">
+                <div class="px-2.5 py-2 border-b border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-200">
+                    <span>Layers</span>
+                    <span id="layerCountBadge" class="text-[11px] text-zinc-400 font-normal">0</span>
+                </div>
+
+                <div id="layersList" class="flex-1 overflow-y-auto p-1.5 space-y-1"></div>
+
+                <div class="h-9 border-t border-zinc-800 bg-[#141416] px-3 flex items-center justify-end space-x-3 text-zinc-300">
+                    <button type="button" onclick="addNewTextLayer()" title="Add Text Layer" class="hover:text-white p-1 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                    <button type="button" onclick="duplicateSelectedLayer()" title="Duplicate Layer" class="hover:text-white p-1 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+                    </button>
+                    <button type="button" onclick="deleteSelectedLayer()" title="Delete Layer" class="hover:text-white p-1 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="customSizeModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+        <div class="bg-[#18181b] border border-zinc-700 rounded-lg w-full max-w-sm p-4 shadow-2xl">
+            <h3 class="text-sm font-semibold text-white mb-3">Custom Canvas Size</h3>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-zinc-400 mb-1">Width (px)</label>
+                    <input id="customWidthInput" type="number" min="200" max="4000" value="1280" class="w-full bg-[#09090b] border border-zinc-700 rounded px-2.5 py-1.5 text-white outline-none focus:border-zinc-400" />
+                </div>
+                <div>
+                    <label class="block text-zinc-400 mb-1">Height (px)</label>
+                    <input id="customHeightInput" type="number" min="200" max="4000" value="720" class="w-full bg-[#09090b] border border-zinc-700 rounded px-2.5 py-1.5 text-white outline-none focus:border-zinc-400" />
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 mt-4">
+                <button type="button" onclick="closeCustomSizeModal()" class="px-3 py-1.5 text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded cursor-pointer">Cancel</button>
+                <button type="button" onclick="applyCustomSize()" class="px-3 py-1.5 text-xs bg-zinc-100 hover:bg-white text-zinc-950 font-semibold rounded cursor-pointer">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="textEditModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+        <div class="bg-[#18181b] border border-zinc-700 rounded-lg w-full max-w-sm p-4 shadow-2xl">
+            <h3 class="text-sm font-semibold text-white mb-3">Edit Text Layer</h3>
+            <input id="textEditInput" type="text" class="w-full bg-[#09090b] border border-zinc-700 rounded px-2.5 py-1.5 text-xs text-white outline-none focus:border-zinc-400" />
+            <div class="flex justify-end space-x-2 mt-4">
+                <button type="button" onclick="closeTextEditModal()" class="px-3 py-1.5 text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded cursor-pointer">Cancel</button>
+                <button type="button" onclick="saveTextEditModal()" class="px-3 py-1.5 text-xs bg-zinc-100 hover:bg-white text-zinc-950 font-semibold rounded cursor-pointer">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastBox" class="hidden fixed bottom-9 left-1/2 -translate-x-1/2 bg-[#050506] border border-zinc-700 text-zinc-100 text-xs px-4 py-2 rounded-md shadow-2xl z-50 pointer-events-none"></div>
+
+    <script>
+        const state = {
+            width: 1280,
+            height: 720,
+            zoom: 75,
+            tool: 'move',
+            fgColor: '#ffffff',
+            bgColor: '#09090b',
+            layers: [],
+            selectedLayerId: null,
+            editingLayerId: null,
+            filterCss: 'none',
+            history: [],
+            historyIndex: -1
+        };
+
+        let brushSize = 18;
+        let isDrawing = false;
+        let isSelecting = false;
+        let isPanning = false;
+        let selectStart = { x: 0, y: 0 };
+        let panStart = { clientX: 0, clientY: 0, scrollLeft: 0, scrollTop: 0 };
+        let draggingLayer = null;
+        let dragOffset = { x: 0, y: 0 };
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2200);
+        }
+
+        function toggleMenu(menuId) {
+            const target = document.getElementById(menuId);
+            const wasOpen = target.classList.contains('open');
+            closeAllMenus();
+            if (!wasOpen) {
+                target.classList.add('open');
+            }
+        }
+
+        function closeAllMenus() {
+            document.querySelectorAll('.top-menu-item').forEach(item => item.classList.remove('open'));
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.top-menu-item')) {
+                closeAllMenus();
+            }
+        });
+
+        function pushHistory() {
+            const snapshot = JSON.stringify({
+                layers: state.layers,
+                selectedLayerId: state.selectedLayerId,
+                filterCss: state.filterCss,
+                width: state.width,
+                height: state.height
+            });
+            state.history = state.history.slice(0, state.historyIndex + 1);
+            state.history.push(snapshot);
+            state.historyIndex = state.history.length - 1;
+        }
+
+        function restoreSnapshot(raw) {
+            const data = JSON.parse(raw);
+            state.layers = data.layers;
+            state.selectedLayerId = data.selectedLayerId;
+            state.filterCss = data.filterCss;
+            setCanvasDimensions(data.width, data.height, false);
+            renderLayers();
+        }
+
+        function undoAction() {
+            if (state.historyIndex > 0) {
+                state.historyIndex--;
+                restoreSnapshot(state.history[state.historyIndex]);
+                showToast('Undo');
+            } else {
+                showToast('Nothing to undo');
+            }
+        }
+
+        function redoAction() {
+            if (state.historyIndex < state.history.length - 1) {
+                state.historyIndex++;
+                restoreSnapshot(state.history[state.historyIndex]);
+                showToast('Redo');
+            } else {
+                showToast('Nothing to redo');
+            }
+        }
+
+        function setTool(toolName) {
+            state.tool = toolName;
+            const activeLabel = document.getElementById('activeToolLabel');
+            if (activeLabel) activeLabel.textContent = toolName;
+
+            document.querySelectorAll('.tool-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tool === toolName);
+            });
+
+            const paintCanvas = document.getElementById('paintOverlayCanvas');
+            const studioCanvas = document.getElementById('studioCanvas');
+            const isPaintMode = ['brush', 'eraser', 'blur'].includes(toolName);
+
+            if (paintCanvas) {
+                paintCanvas.style.pointerEvents = isPaintMode ? 'auto' : 'none';
+            }
+            if (studioCanvas) {
+                if (toolName === 'hand') {
+                    studioCanvas.style.cursor = 'grab';
+                } else if (isPaintMode) {
+                    studioCanvas.style.cursor = 'crosshair';
+                } else if (toolName === 'eyedropper') {
+                    studioCanvas.style.cursor = 'cell';
+                } else {
+                    studioCanvas.style.cursor = 'default';
+                }
+            }
+            showToast(`Tool: ${toolName.toUpperCase()}`);
+        }
+
+        function openColorPickerPopover() {
+            const pop = document.getElementById('colorPickerPopover');
+            pop.classList.toggle('hidden');
+            syncColorPickerUI();
+        }
+
+        function closeColorPickerPopover() {
+            document.getElementById('colorPickerPopover').classList.add('hidden');
+        }
+
+        function syncColorPickerUI() {
+            document.getElementById('fgSwatchBtn').style.backgroundColor = state.fgColor;
+            document.getElementById('bgSwatchBtn').style.backgroundColor = state.bgColor;
+            document.getElementById('nativeColorInput').value = state.fgColor.length === 7 ? state.fgColor : '#ffffff';
+            document.getElementById('hexColorInput').value = state.fgColor.toUpperCase();
+        }
+
+        function applyPickedColor(hexVal) {
+            const cleaned = hexVal.trim();
+            if (!/^#[0-9A-Fa-f]{6}$/.test(cleaned)) return;
+            state.fgColor = cleaned.toLowerCase();
+            syncColorPickerUI();
+            showToast(`Color: ${state.fgColor.toUpperCase()}`);
+        }
+
+        function applyColorToSelectedLayer() {
+            const layer = getSelectedLayer();
+            if (!layer) return showToast('Select a layer first');
+            if (layer.type === 'text' || layer.type === 'shape') {
+                layer.color = state.fgColor;
+                renderLayers();
+                pushHistory();
+                showToast(`Updated ${layer.name} color`);
+            } else {
+                showToast('Color applies to Text & Shape layers');
+            }
+        }
+
+        function swapSwatches() {
+            const temp = state.fgColor;
+            state.fgColor = state.bgColor;
+            state.bgColor = temp;
+            syncColorPickerUI();
+            showToast('Swapped colors');
+        }
+
+        function openCustomSizeModal() {
+            document.getElementById('customWidthInput').value = state.width;
+            document.getElementById('customHeightInput').value = state.height;
+            document.getElementById('customSizeModal').classList.remove('hidden');
+        }
+
+        function closeCustomSizeModal() {
+            document.getElementById('customSizeModal').classList.add('hidden');
+        }
+
+        function applyCustomSize() {
+            const w = parseInt(document.getElementById('customWidthInput').value, 10) || 1280;
+            const h = parseInt(document.getElementById('customHeightInput').value, 10) || 720;
+            setCanvasDimensions(Math.max(200, Math.min(4000, w)), Math.max(200, Math.min(4000, h)), true);
+            closeCustomSizeModal();
+            showToast(`Canvas resized to ${state.width} × ${state.height}`);
+        }
+
+        function setCanvasDimensions(w, h, recordHistory = true) {
+            state.width = w;
+            state.height = h;
+            const canvasEl = document.getElementById('studioCanvas');
+            canvasEl.style.width = `${w}px`;
+            canvasEl.style.height = `${h}px`;
+
+            const paintCanvas = document.getElementById('paintOverlayCanvas');
+            const tempImg = document.createElement('canvas');
+            tempImg.width = paintCanvas.width;
+            tempImg.height = paintCanvas.height;
+            tempImg.getContext('2d').drawImage(paintCanvas, 0, 0);
+
+            paintCanvas.width = w;
+            paintCanvas.height = h;
+            paintCanvas.getContext('2d').drawImage(tempImg, 0, 0);
+
+            document.getElementById('navW').textContent = w;
+            document.getElementById('navH').textContent = h;
+            document.getElementById('statusSizeText').textContent = `${w} × ${h} px`;
+
+            if (recordHistory) pushHistory();
+        }
+
+        function setZoom(val) {
+            state.zoom = Math.max(25, Math.min(150, val));
+            document.getElementById('zoomSlider').value = state.zoom;
+            document.getElementById('zoomPercentBox').textContent = `${state.zoom}%`;
+            document.getElementById('statusZoomText').textContent = `${state.zoom}%`;
+            document.getElementById('canvasScaleWrapper').style.transform = `scale(${state.zoom / 100})`;
+        }
+
+        function zoomBy(delta) {
+            setZoom(state.zoom + delta);
+        }
+
+        function updateCoordinates(e) {
+            const canvasEl = document.getElementById('studioCanvas');
+            if (!canvasEl) return;
+            const rect = canvasEl.getBoundingClientRect();
+            const scale = state.zoom / 100 || 1;
+            const x = Math.max(0, Math.min(state.width, Math.round((e.clientX - rect.left) / scale)));
+            const y = Math.max(0, Math.min(state.height, Math.round((e.clientY - rect.top) / scale)));
+            const coordsEl = document.getElementById('statusCoordsText');
+            const navXEl = document.getElementById('navX');
+            const navYEl = document.getElementById('navY');
+            if (coordsEl) coordsEl.textContent = `X: ${x}, Y: ${y}`;
+            if (navXEl) navXEl.textContent = x;
+            if (navYEl) navYEl.textContent = y;
+        }
+
+        function openTextEditModal(layer) {
+            state.editingLayerId = layer.id;
+            const input = document.getElementById('textEditInput');
+            input.value = layer.text;
+            document.getElementById('textEditModal').classList.remove('hidden');
+            input.focus();
+        }
+
+        function closeTextEditModal() {
+            state.editingLayerId = null;
+            document.getElementById('textEditModal').classList.add('hidden');
+        }
+
+        function saveTextEditModal() {
+            const layer = state.layers.find(l => l.id === state.editingLayerId);
+            const nextText = document.getElementById('textEditInput').value;
+            if (layer && nextText !== null) {
+                layer.text = nextText.trim() || 'TEXT';
+                layer.color = state.fgColor;
+                renderLayers();
+                pushHistory();
+                showToast('Text updated');
+            }
+            closeTextEditModal();
+        }
+
+        // Opens text editor for the currently selected text layer
+        function editSelectedTextLayer() {
+            const layer = getSelectedLayer();
+            if (!layer || layer.type !== 'text') {
+                return showToast('Select a text layer first');
+            }
+            if (layer.locked) {
+                return showToast('Layer is locked');
+            }
+            openTextEditModal(layer);
+        }
+
+        // Adjusts brush size or selected text font size smoothly
+        function handleSizeSliderChange(val) {
+            brushSize = val;
+            const layer = getSelectedLayer();
+            if (layer && layer.type === 'text' && !layer.locked) {
+                layer.fontSize = Math.max(18, Math.min(220, val * 2 + 16));
+                renderLayers();
+            }
+        }
+
+        // Creates and selects a new canvas layer object
+        function createLayer(props) {
+            const fontSelectEl = document.getElementById('fontFamilySelect');
+            const layer = {
+                id: 'layer_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: props.name || 'Layer',
+                type: props.type || 'text',
+                x: props.x ?? 120,
+                y: props.y ?? 120,
+                width: props.width ?? 300,
+                height: props.height ?? 100,
+                text: props.text || 'STUDIO',
+                fontFamily: props.fontFamily || (fontSelectEl ? fontSelectEl.value : "'Inter', sans-serif"),
+                fontSize: props.fontSize || 64,
+                color: props.color || '#ffffff',
+                src: props.src || '',
+                visible: true,
+                locked: false,
+                flipX: false
+            };
+            state.layers.push(layer);
+            state.selectedLayerId = layer.id;
+            renderLayers();
+            pushHistory();
+            return layer;
+        }
+
+        // Updates font family for the currently selected text layer
+        function changeSelectedLayerFont(fontValue) {
+            const layer = getSelectedLayer();
+            if (!layer || layer.type !== 'text') return;
+            if (layer.locked) return showToast('Layer is locked');
+            layer.fontFamily = fontValue;
+            renderLayers();
+            pushHistory();
+            showToast('Font updated');
+        }
+
+        // Layer creation and actions
+        function addNewTextLayer() {
+            setTool('text');
+            createLayer({
+                name: 'Text Layer',
+                type: 'text',
+                x: Math.round(state.width * 0.25),
+                y: Math.round(state.height * 0.38),
+                text: 'NEW TEXT',
+                fontSize: 68,
+                color: state.fgColor || '#ffffff'
+            });
+            showToast('Text layer added — double-click text to edit');
+        }
+
+        function addMonochromeShape() {
+            createLayer({
+                name: 'Monochrome Block',
+                type: 'shape',
+                x: Math.round(state.width * 0.35),
+                y: Math.round(state.height * 0.3),
+                width: 240,
+                height: 140,
+                color: '#18181b'
+            });
+            showToast('Monochrome shape added');
+        }
+
+        function triggerImageUpload() {
+            document.getElementById('imageFileInput').click();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                createLayer({
+                    name: file.name.slice(0, 18),
+                    type: 'image',
+                    x: Math.round(state.width * 0.2),
+                    y: Math.round(state.height * 0.15),
+                    width: 380,
+                    height: 380,
+                    src: e.target.result
+                });
+                showToast('Image layer added');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function getSelectedLayer() {
+            return state.layers.find(l => l.id === state.selectedLayerId) || null;
+        }
+
+        function duplicateSelectedLayer() {
+            const layer = getSelectedLayer();
+            if (!layer) return showToast('No layer selected');
+            createLayer({
+                ...layer,
+                name: layer.name + ' Copy',
+                x: layer.x + 24,
+                y: layer.y + 24
+            });
+            showToast('Layer duplicated');
+        }
+
+        function deleteSelectedLayer() {
+            if (!state.selectedLayerId) return showToast('No layer selected');
+            state.layers = state.layers.filter(l => l.id !== state.selectedLayerId);
+            state.selectedLayerId = state.layers.length ? state.layers[state.layers.length - 1].id : null;
+            renderLayers();
+            pushHistory();
+            showToast('Layer deleted');
+        }
+
+        function bringSelectedForward() {
+            const idx = state.layers.findIndex(l => l.id === state.selectedLayerId);
+            if (idx > -1 && idx < state.layers.length - 1) {
+                const [item] = state.layers.splice(idx, 1);
+                state.layers.splice(idx + 1, 0, item);
+                renderLayers();
+                pushHistory();
+            }
+        }
+
+        function sendSelectedBackward() {
+            const idx = state.layers.findIndex(l => l.id === state.selectedLayerId);
+            if (idx > 0) {
+                const [item] = state.layers.splice(idx, 1);
+                state.layers.splice(idx - 1, 0, item);
+                renderLayers();
+                pushHistory();
+            }
+        }
+
+        function flipSelectedHorizontal() {
+            const layer = getSelectedLayer();
+            if (!layer) return;
+            layer.flipX = !layer.flipX;
+            renderLayers();
+            pushHistory();
+        }
+
+        function toggleLayerLock() {
+            const layer = getSelectedLayer();
+            if (!layer) return showToast('Select a layer first');
+            layer.locked = !layer.locked;
+            updateLockUI(layer);
+            renderLayers();
+        }
+
+        function updateLockUI(layer) {
+            const textEl = document.getElementById('lockBtnText');
+            const editBtn = document.getElementById('quickEditTextBtn');
+            const fontSelectEl = document.getElementById('fontFamilySelect');
+            if (fontSelectEl && layer && layer.fontFamily) {
+                fontSelectEl.value = layer.fontFamily;
+            }
+            if (editBtn) {
+                if (layer && layer.type === 'text') {
+                    editBtn.classList.remove('hidden');
+                } else {
+                    editBtn.classList.add('hidden');
+                }
+            }
+            if (!layer) {
+                textEl.textContent = 'Unlock';
+                return;
+            }
+            if (layer.locked) {
+                textEl.textContent = 'Unlock';
+                showToast('Layer is locked in position, unlock to enable transforms.');
+            } else {
+                textEl.textContent = 'Lock';
+            }
+        }
+
+        // Renders active canvas layers and right-side layer list
+        function renderLayers() {
+            const container = document.getElementById('layersContainer');
+            const listEl = document.getElementById('layersList');
+            document.getElementById('studioCanvas').style.filter = state.filterCss;
+
+            container.innerHTML = '';
+            listEl.innerHTML = '';
+
+            state.layers.forEach((layer) => {
+                if (!layer.visible) return;
+                const el = document.createElement('div');
+                const isSelected = layer.id === state.selectedLayerId;
+                el.className = `absolute cursor-move ${isSelected ? 'ring-1 ring-white/80' : ''}`;
+                el.style.left = `${layer.x}px`;
+                el.style.top = `${layer.y}px`;
+                el.style.transform = layer.flipX ? 'scaleX(-1)' : 'none';
+                el.style.zIndex = isSelected ? '20' : '10';
+
+                if (layer.type === 'text') {
+                    el.textContent = layer.text;
+                    el.style.fontFamily = layer.fontFamily || "'Inter', sans-serif";
+                    el.style.fontSize = `${layer.fontSize}px`;
+                    el.style.fontWeight = '900';
+                    el.style.letterSpacing = '-0.03em';
+                    el.style.color = layer.color;
+                    el.style.lineHeight = '1.05';
+                    el.style.padding = '4px 8px';
+                    el.style.whiteSpace = 'nowrap';
+
+                    el.addEventListener('dblclick', (ev) => {
+                        ev.stopPropagation();
+                        ev.preventDefault();
+                        if (layer.locked) return showToast('Layer is locked');
+                        openTextEditModal(layer);
+                    });
+                } else if (layer.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = layer.src;
+                    img.style.width = `${layer.width}px`;
+                    img.style.height = `${layer.height}px`;
+                    img.style.objectFit = 'contain';
+                    img.draggable = false;
+                    el.appendChild(img);
+                } else if (layer.type === 'shape') {
+                    el.style.width = `${layer.width}px`;
+                    el.style.height = `${layer.height}px`;
+                    el.style.backgroundColor = layer.color;
+                    el.style.border = '1px solid #3f3f46';
+                }
+
+                el.addEventListener('mousedown', (ev) => {
+                    if (['brush', 'eraser', 'blur', 'eyedropper', 'hand'].includes(state.tool)) return;
+                    ev.stopPropagation();
+                    state.selectedLayerId = layer.id;
+                    updateLockUI(layer);
+                    renderLayers();
+
+                    if (layer.locked || !['move', 'text'].includes(state.tool)) return;
+                    const rect = document.getElementById('studioCanvas').getBoundingClientRect();
+                    const scale = state.zoom / 100;
+                    const mouseX = (ev.clientX - rect.left) / scale;
+                    const mouseY = (ev.clientY - rect.top) / scale;
+                    draggingLayer = layer;
+                    dragOffset = { x: mouseX - layer.x, y: mouseY - layer.y };
+                });
+
+                container.appendChild(el);
+            });
+
+            const reversed = [...state.layers].reverse();
+            document.getElementById('layerCountBadge').textContent = state.layers.length;
+
+            reversed.forEach((layer) => {
+                const row = document.createElement('div');
+                const active = layer.id === state.selectedLayerId;
+                row.className = `flex items-center justify-between px-2 py-1.5 rounded text-xs cursor-pointer ${
+                    active ? 'bg-zinc-700/80 text-white' : 'bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300'
+                }`;
+                row.onclick = () => {
+                    state.selectedLayerId = layer.id;
+                    updateLockUI(layer);
+                    renderLayers();
+                };
+
+                const leftPart = document.createElement('div');
+                leftPart.className = 'flex items-center space-x-2 truncate';
+
+                const visBtn = document.createElement('button');
+                visBtn.type = 'button';
+                visBtn.className = 'text-zinc-400 hover:text-white cursor-pointer';
+                visBtn.textContent = layer.visible ? '●' : '○';
+                visBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    layer.visible = !layer.visible;
+                    renderLayers();
+                };
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'truncate';
+                titleSpan.textContent = layer.name + (layer.locked ? ' (Locked)' : '');
+
+                leftPart.appendChild(visBtn);
+                leftPart.appendChild(titleSpan);
+                row.appendChild(leftPart);
+                listEl.appendChild(row);
+            });
+        }
+
+        const paintCanvas = document.getElementById('paintOverlayCanvas');
+        const paintCtx = paintCanvas.getContext('2d');
+
+        window.addEventListener('mousemove', (e) => {
+            if (isPanning) {
+                const workspace = document.getElementById('workspaceArea');
+                workspace.scrollLeft = panStart.scrollLeft - (e.clientX - panStart.clientX);
+                workspace.scrollTop = panStart.scrollTop - (e.clientY - panStart.clientY);
+                return;
+            }
+
+            if (isSelecting) {
+                const rect = document.getElementById('studioCanvas').getBoundingClientRect();
+                const scale = state.zoom / 100;
+                const currX = Math.max(0, Math.min(state.width, Math.round((e.clientX - rect.left) / scale)));
+                const currY = Math.max(0, Math.min(state.height, Math.round((e.clientY - rect.top) / scale)));
+
+                const left = Math.min(selectStart.x, currX);
+                const top = Math.min(selectStart.y, currY);
+                const width = Math.abs(currX - selectStart.x);
+                const height = Math.abs(currY - selectStart.y);
+
+                const box = document.getElementById('selectionBox');
+                const badge = document.getElementById('selectionBadge');
+                box.classList.remove('hidden');
+                box.style.left = `${left}px`;
+                box.style.top = `${top}px`;
+                box.style.width = `${width}px`;
+                box.style.height = `${height}px`;
+                badge.textContent = `${state.tool.toUpperCase()}: ${width}×${height}`;
+                return;
+            }
+
+            if (draggingLayer) {
+                const rect = document.getElementById('studioCanvas').getBoundingClientRect();
+                const scale = state.zoom / 100;
+                const mouseX = (e.clientX - rect.left) / scale;
+                const mouseY = (e.clientY - rect.top) / scale;
+                draggingLayer.x = Math.round(mouseX - dragOffset.x);
+                draggingLayer.y = Math.round(mouseY - dragOffset.y);
+                renderLayers();
+            }
+        });
+
+        window.addEventListener('mouseup', (e) => {
+            if (isPanning) {
+                isPanning = false;
+                if (state.tool === 'hand') {
+                    document.getElementById('studioCanvas').style.cursor = 'grab';
+                }
+            }
+
+            if (isSelecting) {
+                isSelecting = false;
+                const rect = document.getElementById('studioCanvas').getBoundingClientRect();
+                const scale = state.zoom / 100;
+                const endX = Math.max(0, Math.min(state.width, Math.round((e.clientX - rect.left) / scale)));
+                const endY = Math.max(0, Math.min(state.height, Math.round((e.clientY - rect.top) / scale)));
+
+                const left = Math.min(selectStart.x, endX);
+                const top = Math.min(selectStart.y, endY);
+                const width = Math.abs(endX - selectStart.x);
+                const height = Math.abs(endY - selectStart.y);
+
+                if (state.tool === 'crop' && width > 40 && height > 40) {
+                    const croppedPaint = paintCtx.getImageData(left, top, width, height);
+                    state.layers.forEach(layer => {
+                        layer.x -= left;
+                        layer.y -= top;
+                    });
+                    setCanvasDimensions(width, height, false);
+                    paintCtx.clearRect(0, 0, width, height);
+                    paintCtx.putImageData(croppedPaint, 0, 0);
+                    document.getElementById('selectionBox').classList.add('hidden');
+                    renderLayers();
+                    pushHistory();
+                    showToast(`Cropped canvas to ${width} × ${height} px`);
+                } else if (state.tool === 'marquee' && width > 5 && height > 5) {
+                    showToast(`Selected area ${width} × ${height} px`);
+                }
+            }
+
+            if (draggingLayer) {
+                draggingLayer = null;
+                pushHistory();
+            }
+            if (isDrawing) {
+                isDrawing = false;
+                pushHistory();
+            }
+        });
+
+        document.getElementById('studioCanvas').addEventListener('mousedown', (e) => {
+            if (['brush', 'eraser', 'blur'].includes(state.tool)) return;
+
+            if (state.tool === 'hand') {
+                const workspace = document.getElementById('workspaceArea');
+                isPanning = true;
+                panStart = {
+                    clientX: e.clientX,
+                    clientY: e.clientY,
+                    scrollLeft: workspace.scrollLeft,
+                    scrollTop: workspace.scrollTop
+                };
+                document.getElementById('studioCanvas').style.cursor = 'grabbing';
+                return;
+            }
+
+            const rect = document.getElementById('studioCanvas').getBoundingClientRect();
+            const scale = state.zoom / 100 || 1;
+            const x = Math.max(0, Math.min(state.width, Math.round((e.clientX - rect.left) / scale)));
+            const y = Math.max(0, Math.min(state.height, Math.round((e.clientY - rect.top) / scale)));
+
+            if (state.tool === 'text') {
+                createLayer({
+                    name: 'Text Layer',
+                    type: 'text',
+                    x,
+                    y,
+                    text: 'NEW TEXT',
+                    fontSize: 68,
+                    color: state.fgColor || '#ffffff'
+                });
+                showToast('Text placed — double-click to edit');
+                return;
+            }
+
+            if (['marquee', 'crop'].includes(state.tool)) {
+                isSelecting = true;
+                selectStart = { x, y };
+                const box = document.getElementById('selectionBox');
+                box.classList.remove('hidden');
+                box.style.left = `${x}px`;
+                box.style.top = `${y}px`;
+                box.style.width = '0px';
+                box.style.height = '0px';
+                return;
+            }
+
+            if (state.tool === 'eyedropper') {
+                const pixel = paintCtx.getImageData(x, y, 1, 1).data;
+                if (pixel[3] > 20) {
+                    const hex = '#' + [pixel[0], pixel[1], pixel[2]]
+                        .map(v => v.toString(16).padStart(2, '0'))
+                        .join('');
+                    state.fgColor = hex;
+                } else {
+                    const selected = getSelectedLayer();
+                    state.fgColor = selected && selected.color ? selected.color : '#ffffff';
+                }
+                syncColorPickerUI();
+                showToast(`Picked color: ${state.fgColor}`);
+                return;
+            }
+
+            if (['lasso', 'wand'].includes(state.tool)) {
+                const hit = [...state.layers].reverse().find(layer =>
+                    x >= layer.x && x <= layer.x + (layer.width || 240) &&
+                    y >= layer.y && y <= layer.y + (layer.height || 100)
+                );
+                if (hit) {
+                    state.selectedLayerId = hit.id;
+                    updateLockUI(hit);
+                    renderLayers();
+                    showToast(`Selected layer: ${hit.name}`);
+                } else {
+                    showToast('Click on a layer to select');
+                }
+            }
+        });
+
+        paintCanvas.addEventListener('mousedown', (e) => {
+            if (!['brush', 'eraser', 'blur'].includes(state.tool)) return;
+            isDrawing = true;
+            const rect = paintCanvas.getBoundingClientRect();
+            const scale = state.zoom / 100;
+            const x = (e.clientX - rect.left) / scale;
+            const y = (e.clientY - rect.top) / scale;
+
+            paintCtx.lineCap = 'round';
+            paintCtx.lineJoin = 'round';
+            paintCtx.lineWidth = brushSize;
+
+            if (state.tool === 'eraser') {
+                paintCtx.globalCompositeOperation = 'destination-out';
+                paintCtx.strokeStyle = 'rgba(0,0,0,1)';
+            } else if (state.tool === 'blur') {
+                paintCtx.globalCompositeOperation = 'source-over';
+                paintCtx.strokeStyle = 'rgba(255,255,255,0.12)';
+            } else {
+                paintCtx.globalCompositeOperation = 'source-over';
+                paintCtx.strokeStyle = state.fgColor;
+            }
+
+            paintCtx.beginPath();
+            paintCtx.moveTo(x, y);
+        });
+
+        paintCanvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            const rect = paintCanvas.getBoundingClientRect();
+            const scale = state.zoom / 100;
+            const x = (e.clientX - rect.left) / scale;
+            const y = (e.clientY - rect.top) / scale;
+            paintCtx.lineTo(x, y);
+            paintCtx.stroke();
+        });
+
+        function clearDrawingOverlay() {
+            paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
+            pushHistory();
+            showToast('Brush strokes cleared');
+        }
+
+        function fillCanvasBlack() {
+            paintCtx.globalCompositeOperation = 'source-over';
+            paintCtx.fillStyle = '#050506';
+            paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+            pushHistory();
+            showToast('Filled with black');
+        }
+
+        function applyMonochromeFilter() {
+            state.filterCss = 'grayscale(100%) contrast(115%)';
+            renderLayers();
+            pushHistory();
+            showToast('Applied Pure Monochrome');
+        }
+
+        function applyHighContrastFilter() {
+            state.filterCss = 'grayscale(100%) contrast(145%) brightness(105%)';
+            renderLayers();
+            pushHistory();
+            showToast('Applied High Contrast');
+        }
+
+        function applyInvertFilter() {
+            state.filterCss = 'invert(100%)';
+            renderLayers();
+            pushHistory();
+            showToast('Applied Invert');
+        }
+
+        function applySoftBlurFilter() {
+            state.filterCss = 'blur(2px) grayscale(100%)';
+            renderLayers();
+            pushHistory();
+            showToast('Applied Gaussian Blur');
+        }
+
+        function applySharpContrastFilter() {
+            state.filterCss = 'contrast(135%) grayscale(100%)';
+            renderLayers();
+            pushHistory();
+            showToast('Applied Sharpen');
+        }
+
+        function resetFilters() {
+            state.filterCss = 'none';
+            renderLayers();
+            pushHistory();
+            showToast('Filters reset');
+        }
+
+        function newDocument() {
+            state.layers = [];
+            state.selectedLayerId = null;
+            state.filterCss = 'none';
+            document.getElementById('selectionBox').classList.add('hidden');
+            paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
+            renderLayers();
+            pushHistory();
+            showToast('New blank 1280×720 document created');
+        }
+
+        function resetCanvas() {
+            newDocument();
+        }
+
+        function exportCanvasPNG() {
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = state.width;
+            exportCanvas.height = state.height;
+            const ctx = exportCanvas.getContext('2d');
+
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, state.width, state.height);
+
+            const drawPromises = state.layers
+                .filter(l => l.visible)
+                .map(layer => new Promise((resolve) => {
+                    ctx.save();
+                    if (layer.type === 'text') {
+                        const activeFont = layer.fontFamily || "'Inter', sans-serif";
+                        ctx.font = `900 ${layer.fontSize}px ${activeFont}`;
+                        ctx.fillStyle = layer.color;
+                        ctx.textBaseline = 'top';
+                        ctx.fillText(layer.text, layer.x, layer.y);
+                        ctx.restore();
+                        resolve();
+                    } else if (layer.type === 'shape') {
+                        ctx.fillStyle = layer.color;
+                        ctx.fillRect(layer.x, layer.y, layer.width, layer.height);
+                        ctx.restore();
+                        resolve();
+                    } else if (layer.type === 'image' && layer.src) {
+                        const img = new Image();
+                        img.onload = () => {
+                            ctx.drawImage(img, layer.x, layer.y, layer.width, layer.height);
+                            ctx.restore();
+                            resolve();
+                        };
+                        img.onerror = () => {
+                            ctx.restore();
+                            resolve();
+                        };
+                        img.src = layer.src;
+                    } else {
+                        ctx.restore();
+                        resolve();
+                    }
+                }));
+
+            Promise.all(drawPromises).then(() => {
+                ctx.drawImage(paintCanvas, 0, 0);
+                const link = document.createElement('a');
+                link.download = `photo_dev_${state.width}x${state.height}.png`;
+                link.href = exportCanvas.toDataURL('image/png');
+                link.click();
+                showToast('Exported PNG');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                setCanvasDimensions(1280, 720, false);
+                setZoom(75);
+                setTool('move');
+                syncColorPickerUI();
+                renderLayers();
+                pushHistory();
+            } catch (err) {
+                showToast('Studio initialized with safe fallback');
+            }
+        });
+    </script>
+</body>
+</html>
